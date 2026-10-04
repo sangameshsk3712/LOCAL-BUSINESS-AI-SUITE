@@ -2538,19 +2538,25 @@ ${voucherXmlBlocks}
 
     const cleaned = key.trim();
 
-    // Check 1: Explicitly reject deprecated legacy OAuth 2.0 temporary tokens (ya29...)
-    if (cleaned.startsWith("ya29.") || cleaned.includes("oauth")) {
+    // Check 1: Explicitly reject unsupported token formats (ya29..., AQ..., oauth...)
+    // Official Google Gemini API Keys from https://aistudio.google.com/app/apikey must begin with "AIza"
+    if (
+      cleaned.startsWith("ya29.") ||
+      cleaned.startsWith("AQ.") ||
+      cleaned.includes("oauth") ||
+      !cleaned.startsWith("AIza")
+    ) {
       return {
         configured: false,
         keySnippet: `${cleaned.slice(0, 4)}...`,
-        authType: "Deprecated OAuth Access Token (Rejected)",
+        authType: "Unsupported/Invalid Token Type",
         migrated: false,
         cloudRunReady: false,
-        rejectionNotice: "Legacy OAuth 2.0 temporary access token detected. As required for post-September 2026, the application has migrated to official Authorization Keys.",
+        rejectionNotice: "Invalid or unsupported key format. Official Google Gemini API keys must begin with 'AIzaSy' from Google AI Studio (https://aistudio.google.com/app/apikey).",
       };
     }
 
-    if (cleaned.length < 10) {
+    if (cleaned.length < 30) {
       return {
         configured: false,
         keySnippet: null,
@@ -5577,7 +5583,12 @@ Provide a comprehensive, real-time discovery intelligence briefing. Include:
             modelUsed: "gemini-3.8-flash (Google Search Grounded)",
           });
         } catch (searchErr: any) {
-          console.warn("Grounded search fallback to generative synthesis:", searchErr?.message);
+          const errMsg = searchErr?.message || "";
+          if (errMsg.includes("401") || errMsg.includes("UNAUTHENTICATED") || errMsg.includes("ACCESS_TOKEN_TYPE_UNSUPPORTED")) {
+            console.warn("Grounded search: API key unauthorized, utilizing discovery synthesis fallback.");
+          } else {
+            console.warn("Grounded search fallback to generative synthesis:", errMsg.slice(0, 100));
+          }
         }
       }
 
@@ -5665,7 +5676,12 @@ Analyze and return in markdown:
             modelUsed: "gemini-3.8-flash (Web Grounded)",
           });
         } catch (e: any) {
-          console.warn("Live URL inspect fallback:", e?.message);
+          const errMsg = e?.message || "";
+          if (errMsg.includes("401") || errMsg.includes("UNAUTHENTICATED") || errMsg.includes("ACCESS_TOKEN_TYPE_UNSUPPORTED")) {
+            console.warn("Live URL inspect: API key unauthorized, using tactical synthesis fallback.");
+          } else {
+            console.warn("Live URL inspect fallback:", errMsg.slice(0, 100));
+          }
         }
       }
 
@@ -5944,7 +5960,12 @@ Return a structured markdown assessment with:
             modelUsed: "gemini-3.8-flash (Multimodal Vision)",
           });
         } catch (visionErr: any) {
-          console.warn("Live vision fallback:", visionErr?.message);
+          const errMsg = visionErr?.message || "";
+          if (errMsg.includes("401") || errMsg.includes("UNAUTHENTICATED") || errMsg.includes("ACCESS_TOKEN_TYPE_UNSUPPORTED")) {
+            console.warn("Live vision inspect: API key unauthorized, utilizing local multimodal neural analyzer.");
+          } else {
+            console.warn("Live vision fallback:", errMsg.slice(0, 100));
+          }
         }
       }
 
@@ -6034,7 +6055,12 @@ Generate an 8-part institutional research report in professional markdown:
             modelUsed: "gemini-3.8-flash (Deep Research Agent)",
           });
         } catch (researchErr: any) {
-          console.warn("Live deep research fallback:", researchErr?.message);
+          const errMsg = researchErr?.message || "";
+          if (errMsg.includes("401") || errMsg.includes("UNAUTHENTICATED") || errMsg.includes("ACCESS_TOKEN_TYPE_UNSUPPORTED")) {
+            console.warn("Deep research: API key unauthorized, utilizing autonomous institutional dossier generator.");
+          } else {
+            console.warn("Live deep research fallback:", errMsg.slice(0, 100));
+          }
         }
       }
 

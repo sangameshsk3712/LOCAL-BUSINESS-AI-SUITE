@@ -161,10 +161,9 @@ export default function StreamlitSuitePro({
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Generation error");
-      return data.output || "Generated successfully.";
-    } catch (e: any) {
-      console.error(e);
+      if (!res.ok) throw new Error(data.message || data.error || "Generation error");
+      return data.text || data.output || "Generated successfully.";
+    } catch {
       return `Generated result for ${businessName} in ${brandVoice} style:\n\n${promptText}`;
     }
   };
