@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Local Business AI Suite — Architecture</title>
+  <desc id="desc">Architecture diagram showing users, React web app, Express API, Firebase, Gemini AI, and prototype external integrations.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9aaac3"/></marker>
+    <style>
+      .bg{fill:#080f1e}.heading{font:700 34px Arial,sans-serif;fill:#f4f7ff}.sub{font:16px Arial,sans-serif;fill:#9db0ce}.label{font:700 15px Arial,sans-serif;letter-spacing:1px}.h{font:700 20px Arial,sans-serif;fill:#f4f7ff}.t{font:15px Arial,sans-serif;fill:#c4d0e3}.tiny{font:13px Arial,sans-serif;fill:#9db0ce}.line{fill:none;stroke:#9aaac3;stroke-width:2.5;marker-end:url(#arrow)}.card{rx:18;stroke-width:2.5}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="1000"/>
+  <text x="64" y="72" class="heading">LOCAL BUSINESS AI SUITE</text>
+  <text x="64" y="105" class="sub">System architecture · web app, API, data, AI and integrations</text>
+
+  <!-- User -->
+  <rect x="64" y="180" width="250" height="190" class="card" fill="#101d33" stroke="#35c9d8"/>
+  <text x="189" y="218" text-anchor="middle" class="label" fill="#35d4e4">CLIENT</text>
+  <text x="189" y="257" text-anchor="middle" class="h">Business users</text>
+  <text x="189" y="294" text-anchor="middle" class="t">Owners · teams</text>
+  <text x="189" y="321" text-anchor="middle" class="t">Desktop · mobile browser</text>
+  <text x="189" y="348" text-anchor="middle" class="tiny">PWA / Android wrapper</text>
+
+  <!-- Frontend -->
+  <rect x="390" y="155" width="370" height="240" class="card" fill="#101d33" stroke="#35c9d8"/>
+  <text x="575" y="194" text-anchor="middle" class="label" fill="#35d4e4">PRESENTATION</text>
+  <text x="575" y="234" text-anchor="middle" class="h">React + TypeScript app</text>
+  <text x="575" y="272" text-anchor="middle" class="t">CRM · SEO · marketing tools</text>
+  <text x="575" y="301" text-anchor="middle" class="t">Analytics · content studio · agents</text>
+  <text x="575" y="340" text-anchor="middle" class="t">Vite · Tailwind · PWA assets</text>
+  <text x="575" y="369" text-anchor="middle" class="tiny">Android TWA packaging available</text>
+
+  <!-- API -->
+  <rect x="840" y="155" width="370" height="240" class="card" fill="#101d33" stroke="#44d18c"/>
+  <text x="1025" y="194" text-anchor="middle" class="label" fill="#53e39d">APPLICATION</text>
+  <text x="1025" y="234" text-anchor="middle" class="h">Express API server</text>
+  <text x="1025" y="272" text-anchor="middle" class="t">REST endpoints · business workflows</text>
+  <text x="1025" y="301" text-anchor="middle" class="t">CRM · analytics · webhook routes</text>
+  <text x="1025" y="330" text-anchor="middle" class="t">AI features · audio processing</text>
+  <text x="1025" y="369" text-anchor="middle" class="tiny">server.ts</text>
+
+  <!-- AI -->
+  <rect x="1290" y="155" width="250" height="240" class="card" fill="#17132b" stroke="#ad80ff"/>
+  <text x="1415" y="194" text-anchor="middle" class="label" fill="#c49aff">EXTERNAL AI</text>
+  <text x="1415" y="234" text-anchor="middle" class="h">Gemini API</text>
+  <text x="1415" y="274" text-anchor="middle" class="t">Text generation</text>
+  <text x="1415" y="303" text-anchor="middle" class="t">Business assistance</text>
+  <text x="1415" y="332" text-anchor="middle" class="t">Configured by API key</text>
+  <text x="1415" y="369" text-anchor="middle" class="tiny">External service</text>
+
+  <!-- Data -->
+  <rect x="390" y="510" width="370" height="205" class="card" fill="#201a12" stroke="#ffad55"/>
+  <text x="575" y="550" text-anchor="middle" class="label" fill="#ffc078">IDENTITY &amp; DATA</text>
+  <text x="575" y="590" text-anchor="middle" class="h">Firebase</text>
+  <text x="575" y="629" text-anchor="middle" class="t">Authentication</text>
+  <text x="575" y="658" text-anchor="middle" class="t">Firestore / user data</text>
+  <text x="575" y="690" text-anchor="middle" class="tiny">Availability depends on project config</text>
+
+  <!-- integrations -->
+  <rect x="840" y="510" width="370" height="205" class="card" fill="#201d12" stroke="#e9c94e"/>
+  <text x="1025" y="550" text-anchor="middle" class="label" fill="#f2d85f">CONNECTORS</text>
+  <text x="1025" y="590" text-anchor="middle" class="h">External services</text>
+  <text x="1025" y="629" text-anchor="middle" class="t">WhatsApp links / webhook demo</text>
+  <text x="1025" y="658" text-anchor="middle" class="t">ERP / POS connector prototypes</text>
+  <text x="1025" y="690" text-anchor="middle" class="tiny">Not represented as live Twilio integration</text>
+
+  <!-- jobs -->
+  <rect x="1290" y="510" width="250" height="205" class="card" fill="#151c2a" stroke="#8294ad"/>
+  <text x="1415" y="550" text-anchor="middle" class="label" fill="#a9bad3">ASYNC WORK</text>
+  <text x="1415" y="590" text-anchor="middle" class="h">Jobs &amp; workers</text>
+  <text x="1415" y="629" text-anchor="middle" class="t">Background workflow</text>
+  <text x="1415" y="658" text-anchor="middle" class="t">Queue demonstration</text>
+  <text x="1415" y="690" text-anchor="middle" class="tiny">Prototype / simulation</text>
+
+  <!-- Delivery -->
+  <rect x="64" y="510" width="250" height="205" class="card" fill="#101d33" stroke="#e17cac"/>
+  <text x="189" y="550" text-anchor="middle" class="label" fill="#f49ac2">DELIVERY</text>
+  <text x="189" y="590" text-anchor="middle" class="h">Installable app</text>
+  <text x="189" y="629" text-anchor="middle" class="t">PWA support</text>
+  <text x="189" y="658" text-anchor="middle" class="t">Android TWA wrapper</text>
+  <text x="189" y="690" text-anchor="middle" class="tiny">Web app distribution path</text>
+
+  <!-- connections -->
+  <path d="M314 275 H390" class="line"/>
+  <path d="M760 275 H840" class="line"/>
+  <path d="M1210 275 H1290" class="line"/>
+  <path d="M575 395 V510" class="line"/>
+  <path d="M1025 395 V510" class="line"/>
+  <path d="M1210 612 H1290" class="line"/>
+  <path d="M314 612 H350 V395 H390" class="line"/>
+
+  <!-- legend -->
+  <line x1="64" y1="805" x2="1536" y2="805" stroke="#26354d" stroke-width="2"/>
+  <text x="64" y="850" class="label" fill="#d7e2f2">STATUS KEY</text>
+  <circle cx="235" cy="845" r="8" fill="#44d18c"/><text x="253" y="851" class="t">Implemented in repository</text>
+  <circle cx="540" cy="845" r="8" fill="#ffad55"/><text x="558" y="851" class="t">Configuration / credentials may be required</text>
+  <circle cx="1020" cy="845" r="8" fill="#e9c94e"/><text x="1038" y="851" class="t">Prototype / demonstration</text>
+  <text x="64" y="920" class="tiny">Diagram summarizes repository-described components. External integrations are labeled conservatively; verify deployment configuration before treating them as production services.</text>
+</svg>
